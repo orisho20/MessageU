@@ -4,7 +4,7 @@ A small end-to-end encrypted instant-messaging system: a **Python** server that 
 
 Built for the Open University of Israel course *Defensive Systems Programming (20937)*, with an emphasis on code that stays safe and predictable under malformed input, failures and hostile peers.
 
-> **Source code:** this repository presents the project's design, security analysis and a recorded demo. The source code is kept in a private repository.
+> **Source code is available on request.** This is a course assignment, so the solution is kept in a private repository. This page presents the design, security analysis and a recorded demo.
 
 ```
  ┌──────────┐   AES-128 ciphertext    ┌──────────┐   AES-128 ciphertext    ┌──────────┐
@@ -62,6 +62,10 @@ Everything below was run on Linux. The client was also cross-compiled for Window
 | Static analysis | mypy --strict, bandit, ruff; cppcheck, clang-tidy (bugprone, cert, clang-analyzer); compiler warnings at -Wall -Wextra -Wpedantic |
 
 Fuzzing showed that the client trusted user names received from the server, and review showed the consequence: names and messages could carry terminal control sequences. All such text is now escaped before it is displayed, and the fuzzer's input is kept in the test corpus.
+
+## Development notes
+
+I wrote the original client and server for the course assignment. I then used an AI assistant to improve them: it contributed fixes, the tests, the fuzzing and the security hardening described here and in [SECURITY.md](SECURITY.md).
 
 ## Security
 
