@@ -86,9 +86,9 @@ holds a few copies of a message while encrypting and sending it, so sending a
 - The server listens on `localhost` only.
 
 **Known limitations.**
-- Delivery is "at least once": if the server process is killed in the instant between
-  sending messages and deleting them, they are delivered again. The protocol has no
-  acknowledgement, and the opposite order would lose messages instead.
+- Delivery is not guaranteed exactly once. If the server is killed between sending
+  messages and deleting them, they are delivered again. If the client crashes after
+  the server's send succeeded, they are lost: the protocol has no acknowledgement.
 - The client has no network timeout: a server that accepts a
   connection and never answers blocks it until the user terminates it.
 
